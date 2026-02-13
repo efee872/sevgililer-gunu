@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sevgililer Günümüz Kutlu Olsun 💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Arial', sans-serif;
+    background-color:#ffd6e7;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+h1{
+    margin-top:30px;
+    color:#d63384;
+}
+
+.counter{
+    font-size:20px;
+    margin:20px;
+    color:#444;
+}
+
+.letter-container{
+    margin-top:40px;
+    cursor:pointer;
+}
+
+.letter{
+    width:300px;
+    height:200px;
+    margin:auto;
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:all 0.8s ease;
+    position:relative;
+}
+
+.letter.open{
+    height:350px;
+}
+
+.letter-text{
+    opacity:0;
+    padding:20px;
+    transition:opacity 1s ease;
+    font-size:16px;
+}
+
+.letter.open .letter-text{
+    opacity:1;
+}
+
+.music{
+    margin-top:50px;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    background:#d63384;
+    color:white;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ad1457;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Sevgililer Günümüz Kutlu Olsun Balım 💕</h1>
+
+<div class="counter">
+    <p>Tanışalı geçen süre:</p>
+    <p id="meetTime"></p>
+    <p>Sevgili olalı geçen süre:</p>
+    <p id="loveTime"></p>
+</div>
+
+<div class="letter-container" onclick="openLetter()">
+    <div class="letter" id="letter">
+        <div class="letter-text">
+            Güzelim, hayat her zoman kolay değil ama sen yanımdayken, benle birlikteyken her şey daha güzel ve anlamlı oluyor.
+            Gülüşlerinle, güldüğünde güzel gözlerinin kısılmasıyla içim ısınıyor, varlığınla güç buluyoum, iyiki hayatımdasın ve iyiki sen balımm.
+            Sevgililer günümüz kutlu olsun seni her daim sevmeye devam edeceğim 💖
+        </div>
+        <div id="clickText">💌 Mektubu Aç</div>
+    </div>
+</div>
+
+<div class="music">
+    <h2>Bizim Şarkımız 🎵</h2>
+    <a href="https://www.youtube.com/results?search_query=Şebnem+Ferah+Sigara" target="_blank">
+        <button>Şarkıyı Dinle</button>
+    </a>
+</div>
+
+<script>
+function openLetter(){
+    document.getElementById("letter").classList.toggle("open");
+    document.getElementById("clickText").style.display="none";
+}
+
+function calculateTime(startDate, elementId){
+    const start = new Date(startDate);
+    const now = new Date();
+    const diff = now - start;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+    document.getElementById(elementId).innerHTML =
+        days + " gün " + hours + " saat " + minutes + " dakika 💗";
+}
+
+calculateTime("2025-12-10", "meetTime");
+calculateTime("2026-01-16", "loveTime");
+
+setInterval(function(){
+    calculateTime("2025-12-10", "meetTime");
+    calculateTime("2026-01-16", "loveTime");
+}, 60000);
+</script>
+
+</body>
+</html>
